@@ -21,6 +21,7 @@ abstract final class AppIcons {
   static const String camera = '${_path}camera.svg';
   static const String clock = '${_path}clock.svg';
   static const String dashboardSquare = '${_path}dashboard.svg';
+  static const String eye = '${_path}eye.svg';
   static const String eyeSlash = '${_path}eye_slash.svg';
   static const String field = '${_path}field.svg';
   static const String filter = '${_path}filter.svg';
