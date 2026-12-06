@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "175590762037",
+    "project_id": "yalla-nel3ab-3106d",
+    "storage_bucket": "yalla-nel3ab-3106d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:175590762037:android:51ea2a1a2c1b663c08b37c",
+        "android_client_info": {
+          "package_name": "com.example.yalla_nel3ab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC58gOgs2J9JKwLxLbE-5aHsqwrh2ug6Ao"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
