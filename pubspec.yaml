@@ -1,5 +1,5 @@
 name: yalla_nel3ab
-description: "A new Flutter project."
+description: "Sports field discovery and booking app."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -13,6 +13,14 @@ dependencies:
   material_ui: ^1.1.0
   cupertino_icons: ^1.0.8
   firebase_core: ^5.2.0
+  firebase_auth: ^7.1.0
+  cloud_firestore: ^7.2.0
+  google_sign_in: ^7.2.0
+  flutter_svg: ^2.3.0
+  provider: ^6.1.5+1
+  shared_preferences: ^2.5.6
+  cached_network_image: ^4.1.1
+  smooth_page_indicator: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -21,5 +29,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-
-#  assets:
+  assets:
+    - assets/images/
+    - assets/icons/
