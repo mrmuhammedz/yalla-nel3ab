@@ -9,6 +9,7 @@ class YallaTextField extends StatefulWidget {
   final String? prefixIcon;
   final String? suffixIcon;
   final Widget? suffixIconWidget;
+  final VoidCallback? onSuffixIconWidgetTap;
   final String? suffixIconInactive;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
@@ -31,6 +32,7 @@ class YallaTextField extends StatefulWidget {
     this.textInputAction,
     this.obscureText = false,
     this.suffixIconWidget,
+    this.onSuffixIconWidgetTap,
   });
 
   @override
@@ -52,7 +54,7 @@ class _YallaTextFieldState extends State<YallaTextField> {
       validator: widget.validator,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
-      maxLines: widget.obscureText ? 1 : null,
+      maxLines: widget.obscureText || widget.suffixIconWidget != null ? 1 : null,
       obscureText: _isObscured,
       style: AppStyles.regular14.copyWith(color: AppColors.textPrimary),
       cursorColor: AppColors.primary,
@@ -96,7 +98,13 @@ class _YallaTextFieldState extends State<YallaTextField> {
                   ),
                 ),
               )
-            : widget.suffixIconWidget,
+            : widget.suffixIconWidget == null
+            ? null
+            : GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: widget.onSuffixIconWidgetTap,
+                child: widget.suffixIconWidget,
+              ),
         filled: true,
         fillColor: AppColors.surface,
         prefixIconConstraints: BoxConstraints(maxHeight: 24),

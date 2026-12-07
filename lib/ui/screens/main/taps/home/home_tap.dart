@@ -4,6 +4,7 @@ import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
 import 'package:yalla_nel3ab/ui/widgets/field_card.dart';
+import 'package:yalla_nel3ab/ui/widgets/filters_bottom_sheet.dart';
 import 'package:yalla_nel3ab/ui/widgets/svg_asset.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_tap_bar.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_text_field.dart';
@@ -186,6 +187,17 @@ class _HomeTapState extends State<HomeTap> {
         ),
       ),
     ),
+    onSuffixIconWidgetTap: () {
+      FocusManager.instance.primaryFocus?.unfocus();
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: false,
+        backgroundColor: Colors.transparent,
+        barrierColor: Colors.black.withValues(alpha: .6),
+        builder: (_) => const FiltersBottomSheet(),
+      );
+    },
   );
 
   Widget _sectionHeader() => Row(
