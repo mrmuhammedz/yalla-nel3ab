@@ -3,6 +3,7 @@ import 'package:yalla_nel3ab/models/sport_dm.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
+import 'package:yalla_nel3ab/ui/screens/main/taps/home/field_details_screen.dart';
 import 'package:yalla_nel3ab/ui/widgets/field_card.dart';
 import 'package:yalla_nel3ab/ui/widgets/filters_bottom_sheet.dart';
 import 'package:yalla_nel3ab/ui/widgets/svg_asset.dart';
@@ -104,6 +105,19 @@ class _HomeTapState extends State<HomeTap> {
           return FieldCard(
             field: field,
             isFavorite: _favoriteFields.contains(field.name),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => FieldDetailsScreen(
+                  field: field,
+                  isFavorite: _favoriteFields.contains(field.name),
+                  onFavoriteTap: () => setState(() {
+                    if (!_favoriteFields.add(field.name)) {
+                      _favoriteFields.remove(field.name);
+                    }
+                  }),
+                ),
+              ),
+            ),
             onFavoriteTap: () => setState(() {
               if (!_favoriteFields.add(field.name)) {
                 _favoriteFields.remove(field.name);

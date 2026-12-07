@@ -1,25 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:yalla_nel3ab/models/field_dm.dart';
-import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
-import 'package:yalla_nel3ab/ui/widgets/svg_asset.dart';
+import 'package:yalla_nel3ab/ui/widgets/field_pitch_image.dart';
+import 'package:yalla_nel3ab/ui/widgets/field_favorite_button.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_badge.dart';
 
 class FieldCard extends StatelessWidget {
   final FieldDm field;
   final bool isFavorite;
   final VoidCallback onFavoriteTap;
+  final VoidCallback? onTap;
 
   const FieldCard({
     super.key,
     required this.field,
     required this.isFavorite,
     required this.onFavoriteTap,
+    this.onTap,
   });
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: onTap,
+    child: Container(
     height: 320,
     padding: const EdgeInsets.all(8),
     decoration: BoxDecoration(
@@ -36,25 +40,18 @@ class FieldCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               child: AspectRatio(
                 aspectRatio: 16 / 9,
-                child: Container(color: AppColors.primary),
+                child: Hero(
+                  tag: fieldHeroTag(field),
+                  child: FieldPitchImage(field: field, borderRadius: 8),
+                ),
               ),
             ),
             Positioned(
               top: 8,
               right: 8,
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.outline),
-                ),
-                child: GestureDetector(
-                  onTap: onFavoriteTap,
-                  child: SvgAsset(
-                    asset: isFavorite ? AppIcons.filledHeart : AppIcons.heart,
-                  ),
-                ),
+              child: FieldFavoriteButton(
+                isFavorite: isFavorite,
+                onTap: onFavoriteTap,
               ),
             ),
             Positioned(
@@ -102,6 +99,7 @@ class FieldCard extends StatelessWidget {
           ),
         ),
       ],
+    ),
     ),
   );
 }
