@@ -26,82 +26,90 @@ class FieldCard extends StatelessWidget {
   Widget build(BuildContext context) => GestureDetector(
     onTap: onTap,
     child: Container(
-    height: 320,
-    padding: const EdgeInsets.all(8),
-    decoration: BoxDecoration(
-      color: AppColors.surface,
-      border: Border.all(color: AppColors.outline),
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Stack(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: AspectRatio(
-                aspectRatio: 16 / 9,
-                child: Hero(
-                  tag: fieldHeroTag(field, heroSourceScreen),
-                  child: FieldPitchImage(field: field, borderRadius: 8),
+      height: 320,
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.outline),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Hero(
+                    tag: fieldHeroTag(field, heroSourceScreen),
+                    child: FieldPitchImage(field: field, borderRadius: 8),
+                  ),
                 ),
-              ),
-            ),
-            Positioned(
-              top: 8,
-              right: 8,
-              child: FieldFavoriteButton(
-                isFavorite: isFavorite,
-                onTap: onFavoriteTap,
-              ),
-            ),
-            Positioned(
-              bottom: 8,
-              left: 8,
-              child: YallaBadge(
-                text: 'Available Today',
-                bgColor: AppColors.success,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Padding(
-          padding: const EdgeInsets.only(right: 4, left: 4, bottom: 4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                field.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppStyles.bold16.copyWith(color: AppColors.textPrimary),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '${field.sport} • ${field.area}',
-                style: AppStyles.regular13.copyWith(color: AppColors.textSecondary),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    '★ 4.8',
-                    style: AppStyles.bold13.copyWith(color: AppColors.warning),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: FieldFavoriteButton(
+                    isFavorite: isFavorite,
+                    onTap: onFavoriteTap,
                   ),
-                  Text(
-                    field.price,
-                    style: AppStyles.bold14.copyWith(color: AppColors.primary),
+                ),
+                Positioned(
+                  bottom: 8,
+                  left: 8,
+                  child: YallaBadge(
+                    text: 'Available Today',
+                    bgColor: AppColors.success,
                   ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.only(right: 4, left: 4, bottom: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  field.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppStyles.bold16.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${field.sport} • ${field.area}',
+                  style: AppStyles.regular13.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      '★ 4.8',
+                      style: AppStyles.bold13.copyWith(
+                        color: AppColors.warning,
+                      ),
+                    ),
+                    Text(
+                      field.price,
+                      style: AppStyles.bold14.copyWith(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }

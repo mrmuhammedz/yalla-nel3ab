@@ -41,9 +41,9 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
   }
 
   void _handleScroll() {
-    final isCollapsed = _scrollController.hasClients &&
-        _scrollController.offset >=
-            _expandedHeroHeight - kToolbarHeight - 12;
+    final isCollapsed =
+        _scrollController.hasClients &&
+        _scrollController.offset >= _expandedHeroHeight - kToolbarHeight;
     if (isCollapsed != _isAppBarCollapsed) {
       setState(() => _isAppBarCollapsed = isCollapsed);
     }
@@ -89,11 +89,26 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
                 ),
               ),
             ),
-            flexibleSpace: FlexibleSpaceBar(
-              collapseMode: CollapseMode.parallax,
-              background: Hero(
-                tag: fieldHeroTag(field, widget.heroSourceScreen),
-                child: FieldPitchImage(field: field),
+            flexibleSpace: ClipRect(
+              child: AnimatedBuilder(
+                animation: _scrollController,
+                builder: (context, _) {
+                  final collapseDistance = _expandedHeroHeight - kToolbarHeight;
+                  final collapseProgress = _scrollController.hasClients
+                      ? (_scrollController.offset / collapseDistance).clamp(
+                          0.0,
+                          1.0,
+                        )
+                      : 0.0;
+
+                  return Opacity(
+                    opacity: 1 - collapseProgress,
+                    child: Hero(
+                      tag: fieldHeroTag(field, widget.heroSourceScreen),
+                      child: FieldPitchImage(field: field),
+                    ),
+                  );
+                },
               ),
             ),
             leading: Align(
