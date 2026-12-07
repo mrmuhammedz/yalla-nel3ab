@@ -69,6 +69,47 @@ class UserProvider extends ChangeNotifier {
   Future<UserDm?> completeAccountSetup(Role role) =>
       _run(() => _authService.completeAccountSetup(role));
 
+  Future<UserDm?> updateProfile({
+    required String name,
+    required String phone,
+  }) => _run(() => _authService.updateProfile(name: name, phone: phone));
+
+  Future<void> sendEmailUpdateVerification(String email) async {
+    _isLoading = true;
+    _errorCode = null;
+    notifyListeners();
+    try {
+      await _authService.sendEmailUpdateVerification(email);
+    } catch (error) {
+      _errorCode = _codeFor(error);
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> updatePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    _isLoading = true;
+    _errorCode = null;
+    notifyListeners();
+    try {
+      await _authService.updatePassword(
+        currentPassword: currentPassword,
+        newPassword: newPassword,
+      );
+    } catch (error) {
+      _errorCode = _codeFor(error);
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
   Future<void> sendPasswordResetEmail(String email) async {
     _isLoading = true;
     _errorCode = null;

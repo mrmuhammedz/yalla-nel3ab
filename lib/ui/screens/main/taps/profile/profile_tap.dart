@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:yalla_nel3ab/models/user_dm.dart';
 import 'package:yalla_nel3ab/providers/user_provider.dart';
+import 'package:yalla_nel3ab/ui/screens/main/taps/profile/edit_password_screen.dart';
+import 'package:yalla_nel3ab/ui/screens/main/taps/profile/edit_profile_screen.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
@@ -84,6 +86,11 @@ class ProfileTap extends StatelessWidget {
               asset: AppIcons.arrowRight,
               color: AppColors.primary,
             ),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const EditProfileScreen(),
+              ),
+            ),
           ),
           const SizedBox(height: 16),
           optionRow(
@@ -92,6 +99,11 @@ class ProfileTap extends StatelessWidget {
             action: SvgAsset(
               asset: AppIcons.arrowRight,
               color: AppColors.primary,
+            ),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const EditPasswordScreen(),
+              ),
             ),
           ),
           const SizedBox(height: 16),

@@ -113,6 +113,55 @@ class AuthService {
   Future<void> sendPasswordResetEmail(String email) =>
       _guard(() => _auth.sendPasswordResetEmail(email: email.trim()));
 
+  Future<UserDm> updateProfile({
+    required String name,
+    required String phone,
+  }) async {
+    return _guard(() async {
+      final user = currentUser;
+      if (user == null) throw const AuthException('not-authenticated');
+
+      final updatedName = name.trim();
+      final updatedPhone = phone.trim();
+      await user.updateDisplayName(updatedName);
+
+      final reference = _firestore.collection('users').doc(user.uid);
+      await reference.set({
+        'name': updatedName,
+        'phone': updatedPhone,
+      }, SetOptions(merge: true));
+
+      final snapshot = await reference.get();
+      return UserDm.fromJson(snapshot.data() ?? {});
+    });
+  }
+
+  Future<void> sendEmailUpdateVerification(String email) => _guard(
+    () async {
+      final user = currentUser;
+      if (user == null) throw const AuthException('not-authenticated');
+      await user.verifyBeforeUpdateEmail(email.trim());
+    },
+  );
+
+  Future<void> updatePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) => _guard(() async {
+    final user = currentUser;
+    final email = user?.email;
+    if (user == null || email == null) {
+      throw const AuthException('password-provider-unavailable');
+    }
+
+    final credential = EmailAuthProvider.credential(
+      email: email,
+      password: currentPassword,
+    );
+    await user.reauthenticateWithCredential(credential);
+    await user.updatePassword(newPassword);
+  });
+
   Future<void> signOut() async {
     await _guard(() async {
       await _auth.signOut();
@@ -129,7 +178,15 @@ class AuthService {
     final reference = _firestore.collection('users').doc(user.uid);
     return _firestore.runTransaction((transaction) async {
       final snapshot = await transaction.get(reference);
-      if (snapshot.exists) return UserDm.fromJson(snapshot.data() ?? {});
+      if (snapshot.exists) {
+        final data = snapshot.data() ?? <String, dynamic>{};
+        if (user.email != null && data['email'] != user.email) {
+          final updated = {...data, 'email': user.email};
+          transaction.set(reference, updated, SetOptions(merge: true));
+          return UserDm.fromJson(updated);
+        }
+        return UserDm.fromJson(data);
+      }
       final data = {
         ..._baseUserData(user),
         'name': name ?? user.displayName ?? '',
