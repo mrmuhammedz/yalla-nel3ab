@@ -21,6 +21,7 @@ class YallaScaffold extends StatelessWidget {
           child: body,
         ),
       ),
+      bottomNavigationBar: bottomNavigationBar,
     );
   }
 }

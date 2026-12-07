@@ -4,6 +4,7 @@ import 'package:yalla_nel3ab/models/user_dm.dart';
 import 'package:yalla_nel3ab/providers/user_provider.dart';
 import 'package:yalla_nel3ab/ui/screens/auth/account_type/account_type_screen.dart';
 import 'package:yalla_nel3ab/ui/screens/auth/login/login_screen.dart';
+import 'package:yalla_nel3ab/ui/screens/main/main_screen.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 
 class AuthGate extends StatelessWidget {
@@ -18,7 +19,9 @@ class AuthGate extends StatelessWidget {
           AuthStatus.signedOut => const LoginScreen(),
           AuthStatus.needsAccountType =>
             const AccountTypeScreen(isCompletingProfile: true),
-          AuthStatus.signedIn => _SignedInPlaceholder(user: provider.user!),
+          AuthStatus.signedIn => provider.user!.role == Role.player
+              ? const PlayerMainScreen()
+              : _SignedInPlaceholder(user: provider.user!),
           AuthStatus.error => _RestoreError(onRetry: provider.restoreSession),
         };
       },

@@ -8,6 +8,7 @@ class YallaTextField extends StatefulWidget {
   final String? hintText;
   final String? prefixIcon;
   final String? suffixIcon;
+  final Widget? suffixIconWidget;
   final String? suffixIconInactive;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
@@ -16,7 +17,7 @@ class YallaTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final bool obscureText;
 
-  const new({
+  const YallaTextField({
     super.key,
     this.label,
     this.hintText,
@@ -29,6 +30,7 @@ class YallaTextField extends StatefulWidget {
     this.keyboardType,
     this.textInputAction,
     this.obscureText = false,
+    this.suffixIconWidget,
   });
 
   @override
@@ -94,11 +96,11 @@ class _YallaTextFieldState extends State<YallaTextField> {
                   ),
                 ),
               )
-            : null,
+            : widget.suffixIconWidget,
         filled: true,
         fillColor: AppColors.surface,
         prefixIconConstraints: BoxConstraints(maxHeight: 24),
-        suffixIconConstraints: BoxConstraints(maxHeight: 24),
+        suffixIconConstraints: BoxConstraints(maxHeight: widget.suffixIconWidget == null ? 24 : 32),
       ),
     );
   }
