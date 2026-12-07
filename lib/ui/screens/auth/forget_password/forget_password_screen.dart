@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:yalla_nel3ab/providers/user_provider.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
@@ -18,6 +20,7 @@ class ForgetPasswordScreen extends StatefulWidget {
 
 class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   final _mailController = TextEditingController();
+  bool _isSending = false;
 
   @override
   Widget build(BuildContext context) {
@@ -58,9 +61,9 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
           ),
           const SizedBox(height: 24),
           YallaButton(
-            onPressed: () {},
+            onPressed: _isSending ? () {} : _sendResetLink,
             text: Text(
-              'Send reset link',
+              _isSending ? 'Sending...' : 'Send reset link',
               style: AppStyles.medium20.copyWith(color: AppColors.onPrimary),
             ),
           ),
@@ -68,6 +71,31 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _sendResetLink() async {
+    final email = _mailController.text.trim();
+    if (email.isEmpty || !email.contains('@')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter a valid email address.')),
+      );
+      return;
+    }
+    setState(() => _isSending = true);
+    try {
+      await context.read<UserProvider>().sendPasswordResetEmail(email);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Password reset link sent. Check your email.')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not send the reset link. Try again.')),
+      );
+    } finally {
+      if (mounted) setState(() => _isSending = false);
+    }
   }
 
   @override

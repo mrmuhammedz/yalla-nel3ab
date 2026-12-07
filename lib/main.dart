@@ -1,25 +1,41 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:yalla_nel3ab/firebase_options.dart';
-import 'package:yalla_nel3ab/ui/screens/auth/account_type/account_type_screen.dart';
+import 'package:yalla_nel3ab/providers/user_provider.dart';
+import 'package:yalla_nel3ab/services/auth_service.dart';
+import 'package:yalla_nel3ab/ui/screens/auth/auth_gate.dart';
+import 'package:yalla_nel3ab/ui/utils/app_theme.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const MyApp());
+  final authService = AuthService();
+  runApp(
+    MultiProvider(
+      providers: [
+        Provider<AuthService>.value(value: authService),
+        ChangeNotifierProvider(
+          create: (context) => UserProvider(
+            authService: context.read<AuthService>(),
+          )..restoreSession(),
+        ),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Yalla Nel3ab',
-      home: const AccountTypeScreen(),
-    );
-  }
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'Yalla Nel3ab',
+    theme: AppTheme.darkTheme,
+    home: const AuthGate(),
+  );
 }

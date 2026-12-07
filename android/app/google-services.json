@@ -12,7 +12,20 @@
           "package_name": "com.example.yalla_nel3ab"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "175590762037-aocjtsjng60p2lrdvtnc8ogk33vqsl94.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.yalla_nel3ab",
+            "certificate_hash": "3cca7dfcd3edda41b088fc803c5d575b2433731e"
+          }
+        },
+        {
+          "client_id": "175590762037-urg0a8jcoifv649i7c9ucu0pc40i608e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyC58gOgs2J9JKwLxLbE-5aHsqwrh2ug6Ao"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "175590762037-urg0a8jcoifv649i7c9ucu0pc40i608e.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "175590762037-e2lsq37mts2i0fsvic9mcn9ggune08sg.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.yallaNel3ab"
+              }
+            }
+          ]
         }
       }
     }

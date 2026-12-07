@@ -1,5 +1,9 @@
 import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:yalla_nel3ab/models/user_dm.dart';
+import 'package:yalla_nel3ab/providers/user_provider.dart';
+import 'package:yalla_nel3ab/ui/utils/app_routes.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
@@ -10,14 +14,17 @@ import 'package:yalla_nel3ab/ui/widgets/yalla_scaffold.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_sec_button.dart';
 
 class AccountTypeScreen extends StatefulWidget {
-  const AccountTypeScreen({super.key});
+  final bool isCompletingProfile;
+
+  const AccountTypeScreen({super.key, this.isCompletingProfile = false});
 
   @override
   State<AccountTypeScreen> createState() => _AccountTypeScreenState();
 }
 
 class _AccountTypeScreenState extends State<AccountTypeScreen> {
-  _AccountType _selected = _AccountType.player;
+  Role _selected = Role.player;
+  bool _isSubmitting = false;
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +49,8 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
             icon: AppIcons.user,
             title: 'Player',
             description: 'Find fields, book slots and manage your bookings.',
-            selected: _selected == _AccountType.player,
-            onTap: () => setState(() => _selected = _AccountType.player),
+            selected: _selected == Role.player,
+            onTap: () => setState(() => _selected = Role.player),
           ),
           const SizedBox(height: 24),
           accountTypeCard(
@@ -51,12 +58,12 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
             title: 'Field Owner',
             description:
                 'List your fields, set availability and accept requests.',
-            selected: _selected == _AccountType.owner,
-            onTap: () => setState(() => _selected = _AccountType.owner),
+            selected: _selected == Role.owner,
+            onTap: () => setState(() => _selected = Role.owner),
           ),
           const Spacer(),
           YallaButton(
-            onPressed: () {},
+            onPressed: _isSubmitting ? () {} : _continue,
             text: Text(
               'Continue',
               style: AppStyles.medium20.copyWith(color: AppColors.onPrimary),
@@ -68,17 +75,38 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
     );
   }
 
+  Future<void> _continue() async {
+    if (widget.isCompletingProfile) {
+      setState(() => _isSubmitting = true);
+      try {
+        await context.read<UserProvider>().completeAccountSetup(_selected);
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Could not save account type. Try again.'),
+            ),
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _isSubmitting = false);
+      }
+      return;
+    }
+    Navigator.push(context, AppRoutes.register(_selected));
+  }
+
   YallaHeader buildHeader(BuildContext context) {
     return YallaHeader(
-          leading: YallaSecButton(
-            onTap: () => Navigator.of(context).maybePop(),
-            child: const SvgAsset(asset: AppIcons.arrowLeft),
-          ),
-          center: Text(
-            'Choose account type',
-            style: AppStyles.bold17.copyWith(color: AppColors.textPrimary),
-          ),
-        );
+      leading: YallaSecButton(
+        onTap: () => Navigator.of(context).maybePop(),
+        child: const SvgAsset(asset: AppIcons.arrowLeft),
+      ),
+      center: Text(
+        'Choose account type',
+        style: AppStyles.bold17.copyWith(color: AppColors.textPrimary),
+      ),
+    );
   }
 
   Widget accountTypeCard({
@@ -120,7 +148,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
                       color: AppColors.elevated,
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: SvgAsset(asset: icon, height: 24,),
+                    child: SvgAsset(asset: icon, height: 24),
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,5 +199,3 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
     );
   }
 }
-
-enum _AccountType { player, owner }
