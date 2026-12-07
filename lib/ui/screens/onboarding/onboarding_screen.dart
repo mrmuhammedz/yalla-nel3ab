@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:yalla_nel3ab/models/onboarding_dm.dart';
+import 'package:yalla_nel3ab/services/shared_prefs_service.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_routes.dart';
@@ -71,9 +72,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  void next() {
+  Future<void> next() async {
     if (_page == _onboardingList.length - 1) {
-      // Navigator.of(context).pushReplacement(AppRoutes.);
+      final navigator = Navigator.of(context);
+      await SharedPrefsService.setFirstTimeCompleted();
+      if (!mounted) return;
+      navigator.pushReplacement(AppRoutes.authGate());
       return;
     }
     _controller.nextPage(
