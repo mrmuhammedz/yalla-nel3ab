@@ -5,6 +5,7 @@ import 'package:yalla_nel3ab/models/field_dm.dart';
 import 'package:yalla_nel3ab/providers/user_provider.dart';
 import 'package:yalla_nel3ab/ui/screens/main/taps/favorites_tap.dart';
 import 'package:yalla_nel3ab/ui/screens/main/taps/home/home_tap.dart';
+import 'package:yalla_nel3ab/ui/screens/main/taps/profile/profile_tap.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
@@ -53,14 +54,7 @@ class _PlayerMainScreenState extends State<PlayerMainScreen> {
             .toList(),
         onFavoriteTap: _toggleFavorite,
       ),
-      const Center(
-        child: Column(
-          children: [
-            Text('Profile'),
-            SvgAsset(asset: AppIcons.user),
-          ],
-        ),
-      ),
+      const ProfileTap(),
     ];
 
     return YallaScaffold(
@@ -108,7 +102,6 @@ class _PlayerMainScreenState extends State<PlayerMainScreen> {
             color: AppColors.textSecondary,
           ),
         }),
-        labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
         indicatorColor: AppColors.primary.withValues(alpha: .22),
       ),
     );
