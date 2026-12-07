@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:yalla_nel3ab/data/mock_fields.dart';
 import 'package:yalla_nel3ab/models/sport_dm.dart';
+import 'package:yalla_nel3ab/ui/screens/main/taps/home/field_details_screen.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
-import 'package:yalla_nel3ab/ui/screens/main/taps/home/field_details_screen.dart';
 import 'package:yalla_nel3ab/ui/widgets/field_card.dart';
 import 'package:yalla_nel3ab/ui/widgets/filters_bottom_sheet.dart';
+import 'package:yalla_nel3ab/ui/widgets/yalla_scaffold.dart';
 import 'package:yalla_nel3ab/ui/widgets/svg_asset.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_tap_bar.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_text_field.dart';
@@ -14,8 +16,15 @@ import '../../../../../models/field_dm.dart';
 
 class HomeTap extends StatefulWidget {
   final String? userName;
+  final Set<String> favoriteFieldNames;
+  final ValueChanged<FieldDm> onFavoriteTap;
 
-  const HomeTap({super.key, this.userName});
+  const HomeTap({
+    super.key,
+    this.userName,
+    required this.favoriteFieldNames,
+    required this.onFavoriteTap,
+  });
 
   @override
   State<HomeTap> createState() => _HomeTapState();
@@ -40,30 +49,12 @@ class _HomeTapState extends State<HomeTap> {
     SportDm(id: Sports.squash, name: 'Squash', icon: AppIcons.squash),
     SportDm(id: Sports.handball, name: 'Handball', icon: AppIcons.handball),
   ];
-  static const _fields = [
-    FieldDm(
-      name: 'Camp Nou Mini Pitch',
-      sport: 'Football',
-      area: 'Maadi',
-      price: 'EGP 350/hr',
-      kind: Sports.football,
-    ),
-    FieldDm(
-      name: 'Smash Padel Club',
-      sport: 'Padel',
-      area: 'Zamalek',
-      price: 'EGP 280/hr',
-      kind: Sports.padel,
-    ),
-  ];
-
   int _selectedSport = 0;
   String _search = '';
-  final Set<String> _favoriteFields = {};
 
   @override
   Widget build(BuildContext context) {
-    final filteredFields = _fields.where((field) {
+    final filteredFields = MockFields.all.where((field) {
       final matchesSport =
           _selectedSport == 0 || field.sport == _sports[_selectedSport].name;
       final query = _search.trim().toLowerCase();
@@ -76,22 +67,22 @@ class _HomeTapState extends State<HomeTap> {
     }).toList();
 
     return Column(
-      children: [
-        const SizedBox(height: 16),
-        _header(),
-        const SizedBox(height: 16),
-        _searchBar(), //
-        const SizedBox(height: 16),
-        YallaTapBar(
-          sports: _sports,
-          onTap: (index) => setState(() => _selectedSport = index),
-        ),
-        const SizedBox(height: 16),
-        _sectionHeader(),
-        const SizedBox(height: 16),
-        buildListView(filteredFields),
-      ],
-    );
+        children: [
+          const SizedBox(height: 16),
+          _header(),
+          const SizedBox(height: 16),
+          _searchBar(),
+          const SizedBox(height: 16),
+          YallaTapBar(
+            sports: _sports,
+            onTap: (index) => setState(() => _selectedSport = index),
+          ),
+          const SizedBox(height: 16),
+          _sectionHeader(),
+          const SizedBox(height: 16),
+          buildListView(filteredFields),
+        ],
+      );
   }
 
   Expanded buildListView(List<FieldDm> filteredFields) {
@@ -104,25 +95,19 @@ class _HomeTapState extends State<HomeTap> {
           final field = filteredFields[index];
           return FieldCard(
             field: field,
-            isFavorite: _favoriteFields.contains(field.name),
+            heroSourceScreen: 'Player / Home',
+            isFavorite: widget.favoriteFieldNames.contains(field.name),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => FieldDetailsScreen(
                   field: field,
-                  isFavorite: _favoriteFields.contains(field.name),
-                  onFavoriteTap: () => setState(() {
-                    if (!_favoriteFields.add(field.name)) {
-                      _favoriteFields.remove(field.name);
-                    }
-                  }),
+                  heroSourceScreen: 'Player / Home',
+                  isFavorite: widget.favoriteFieldNames.contains(field.name),
+                  onFavoriteTap: () => widget.onFavoriteTap(field),
                 ),
               ),
             ),
-            onFavoriteTap: () => setState(() {
-              if (!_favoriteFields.add(field.name)) {
-                _favoriteFields.remove(field.name);
-              }
-            }),
+            onFavoriteTap: () => widget.onFavoriteTap(field),
           );
         },
       ),

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:yalla_nel3ab/models/field_dm.dart';
 import 'package:yalla_nel3ab/models/sport_dm.dart';
 
-String fieldHeroTag(FieldDm field) => 'field-image-${field.name}';
+String fieldHeroTag(FieldDm field, String sourceScreen) =>
+    '$sourceScreen-field-image-${field.name}';
 
 class FieldPitchImage extends StatelessWidget {
   final FieldDm field;

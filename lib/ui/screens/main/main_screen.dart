@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:yalla_nel3ab/data/mock_fields.dart';
+import 'package:yalla_nel3ab/models/field_dm.dart';
 import 'package:yalla_nel3ab/providers/user_provider.dart';
+import 'package:yalla_nel3ab/ui/screens/main/taps/favorites_tap.dart';
 import 'package:yalla_nel3ab/ui/screens/main/taps/home/home_tap.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
@@ -17,12 +20,25 @@ class PlayerMainScreen extends StatefulWidget {
 
 class _PlayerMainScreenState extends State<PlayerMainScreen> {
   int _selectedIndex = 0;
+  final Set<String> _favoriteFieldNames = {};
+
+  void _toggleFavorite(FieldDm field) {
+    setState(() {
+      if (!_favoriteFieldNames.add(field.name)) {
+        _favoriteFieldNames.remove(field.name);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final user = context.watch<UserProvider>().user;
     final tabs = [
-      HomeTap(userName: user?.name),
+      HomeTap(
+        userName: user?.name,
+        favoriteFieldNames: _favoriteFieldNames,
+        onFavoriteTap: _toggleFavorite,
+      ),
       const Center(
         child: Column(
           children: [
@@ -31,13 +47,11 @@ class _PlayerMainScreenState extends State<PlayerMainScreen> {
           ],
         ),
       ),
-      const Center(
-        child: Column(
-          children: [
-            Text('Favorites'),
-            SvgAsset(asset: AppIcons.heart),
-          ],
-        ),
+      FavoritesTap(
+        fields: MockFields.all
+            .where((field) => _favoriteFieldNames.contains(field.name))
+            .toList(),
+        onFavoriteTap: _toggleFavorite,
       ),
       const Center(
         child: Column(

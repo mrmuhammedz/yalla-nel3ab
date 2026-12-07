@@ -11,12 +11,14 @@ class FieldCard extends StatelessWidget {
   final bool isFavorite;
   final VoidCallback onFavoriteTap;
   final VoidCallback? onTap;
+  final String heroSourceScreen;
 
   const FieldCard({
     super.key,
     required this.field,
     required this.isFavorite,
     required this.onFavoriteTap,
+    required this.heroSourceScreen,
     this.onTap,
   });
 
@@ -41,7 +43,7 @@ class FieldCard extends StatelessWidget {
               child: AspectRatio(
                 aspectRatio: 16 / 9,
                 child: Hero(
-                  tag: fieldHeroTag(field),
+                  tag: fieldHeroTag(field, heroSourceScreen),
                   child: FieldPitchImage(field: field, borderRadius: 8),
                 ),
               ),

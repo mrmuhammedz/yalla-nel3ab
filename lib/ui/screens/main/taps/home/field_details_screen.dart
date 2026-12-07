@@ -11,12 +11,14 @@ import 'package:yalla_nel3ab/ui/widgets/yalla_sec_button.dart';
 
 class FieldDetailsScreen extends StatefulWidget {
   final FieldDm field;
+  final String heroSourceScreen;
   final bool isFavorite;
   final VoidCallback onFavoriteTap;
 
   const FieldDetailsScreen({
     super.key,
     required this.field,
+    required this.heroSourceScreen,
     required this.isFavorite,
     required this.onFavoriteTap,
   });
@@ -90,7 +92,7 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
             flexibleSpace: FlexibleSpaceBar(
               collapseMode: CollapseMode.parallax,
               background: Hero(
-                tag: fieldHeroTag(field),
+                tag: fieldHeroTag(field, widget.heroSourceScreen),
                 child: FieldPitchImage(field: field),
               ),
             ),
