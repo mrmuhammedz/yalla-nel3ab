@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:yalla_nel3ab/data/mock_fields.dart';
 import 'package:yalla_nel3ab/models/field_dm.dart';
 import 'package:yalla_nel3ab/models/sport_dm.dart';
-import 'package:yalla_nel3ab/ui/screens/main/player/taps/home/field_details_screen.dart';
+import 'package:yalla_nel3ab/ui/utils/app_routes.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
@@ -103,13 +103,11 @@ class _HomeTapState extends State<HomeTap> {
             heroSourceScreen: 'Player / Home',
             isFavorite: widget.favoriteFieldNames.contains(field.name),
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => FieldDetailsScreen(
-                  field: field,
-                  heroSourceScreen: 'Player / Home',
-                  isFavorite: widget.favoriteFieldNames.contains(field.name),
-                  onFavoriteTap: () => widget.onFavoriteTap(field),
-                ),
+              AppRoutes.fieldDetails(
+                field: field,
+                heroSourceScreen: 'Player / Home',
+                isFavorite: widget.favoriteFieldNames.contains(field.name),
+                onFavoriteTap: () => widget.onFavoriteTap(field),
               ),
             ),
             onFavoriteTap: () => widget.onFavoriteTap(field),

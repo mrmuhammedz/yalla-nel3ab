@@ -1,13 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:yalla_nel3ab/models/user_dm.dart';
 import 'package:yalla_nel3ab/providers/user_provider.dart';
-import 'edit_password_screen.dart';
-import 'edit_profile_screen.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
+import 'package:yalla_nel3ab/ui/utils/app_routes.dart';
 import 'package:yalla_nel3ab/ui/widgets/svg_asset.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_badge.dart';
 
@@ -20,9 +18,10 @@ class ProfileTap extends StatelessWidget {
     final user = userProvider.user;
     final name = user?.name.trim().isNotEmpty == true ? user!.name : 'Guest';
     final photoUrl = user?.photoUrl?.trim();
-    final contactDetails = [user?.email, user?.phone]
-        .where((value) => value != null && value.trim().isNotEmpty)
-        .join(' • ');
+    final contactDetails = [
+      user?.email,
+      user?.phone,
+    ].where((value) => value != null && value.trim().isNotEmpty).join(' • ');
 
     return SingleChildScrollView(
       child: Column(
@@ -31,9 +30,7 @@ class ProfileTap extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             'Profile',
-            style: AppStyles.semiBold18.copyWith(
-              color: AppColors.textPrimary,
-            ),
+            style: AppStyles.semiBold18.copyWith(color: AppColors.textPrimary),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 32),
@@ -49,7 +46,8 @@ class ProfileTap extends StatelessWidget {
                         child: Image.network(
                           photoUrl,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => _ProfileInitials(name: name),
+                          errorBuilder: (_, _, _) =>
+                              _ProfileInitials(name: name),
                         ),
                       ),
                     )
@@ -59,9 +57,7 @@ class ProfileTap extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             name,
-            style: AppStyles.bold20.copyWith(
-              color: AppColors.textPrimary,
-            ),
+            style: AppStyles.bold20.copyWith(color: AppColors.textPrimary),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
@@ -69,15 +65,16 @@ class ProfileTap extends StatelessWidget {
             contactDetails,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppStyles.regular14.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: AppStyles.regular14.copyWith(color: AppColors.textSecondary),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
           Center(
-            child: YallaBadge(text: user?.role == Role.owner ? 'Field Owner' : 'Player', bgColor: AppColors.primary),
+            child: YallaBadge(
+              text: user?.role == Role.owner ? 'Field Owner' : 'Player',
+              bgColor: AppColors.primary,
             ),
+          ),
           const SizedBox(height: 16),
           optionRow(
             text: 'Edit profile',
@@ -86,11 +83,7 @@ class ProfileTap extends StatelessWidget {
               asset: AppIcons.arrowRight,
               color: AppColors.primary,
             ),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const EditProfileScreen(),
-              ),
-            ),
+            onTap: () => Navigator.of(context).push(AppRoutes.editProfile()),
           ),
           const SizedBox(height: 16),
           optionRow(
@@ -100,11 +93,7 @@ class ProfileTap extends StatelessWidget {
               asset: AppIcons.arrowRight,
               color: AppColors.primary,
             ),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const EditPasswordScreen(),
-              ),
-            ),
+            onTap: () => Navigator.of(context).push(AppRoutes.editPassword()),
           ),
           const SizedBox(height: 16),
           optionRow(
@@ -118,18 +107,13 @@ class ProfileTap extends StatelessWidget {
             leadingIcon: AppIcons.globe,
             action: Text(
               'English',
-              style: AppStyles.regular13.copyWith(
-                color: AppColors.primary,
-              ),
+              style: AppStyles.regular13.copyWith(color: AppColors.primary),
             ),
           ),
           const SizedBox(height: 16),
           optionRow(
             text: 'Logout',
-            action: SvgAsset(
-              asset: AppIcons.logout,
-              color: AppColors.error,
-            ),
+            action: SvgAsset(asset: AppIcons.logout, color: AppColors.error),
             isDestructive: true,
             onTap: () => logoutDialog(context, userProvider: userProvider),
           ),
@@ -206,8 +190,12 @@ class ProfileTap extends StatelessWidget {
         height: 48,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: isDestructive ? AppColors.error : AppColors.outline),
-          color: isDestructive ? AppColors.error.withValues(alpha: .05) : AppColors.surface,
+          border: Border.all(
+            color: isDestructive ? AppColors.error : AppColors.outline,
+          ),
+          color: isDestructive
+              ? AppColors.error.withValues(alpha: .05)
+              : AppColors.surface,
         ),
         child: Row(
           children: [
