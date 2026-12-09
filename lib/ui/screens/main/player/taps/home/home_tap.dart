@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:yalla_nel3ab/data/mock_fields.dart';
+import 'package:yalla_nel3ab/models/field_dm.dart';
 import 'package:yalla_nel3ab/models/sport_dm.dart';
-import 'package:yalla_nel3ab/ui/screens/main/taps/home/field_details_screen.dart';
+import 'package:yalla_nel3ab/ui/screens/main/player/taps/home/field_details_screen.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
 import 'package:yalla_nel3ab/ui/widgets/field_card.dart';
 import 'package:yalla_nel3ab/ui/widgets/filters_bottom_sheet.dart';
-import 'package:yalla_nel3ab/ui/widgets/yalla_scaffold.dart';
 import 'package:yalla_nel3ab/ui/widgets/svg_asset.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_tap_bar.dart';
 import 'package:yalla_nel3ab/ui/widgets/yalla_text_field.dart';
-
-import '../../../../../models/field_dm.dart';
 
 class HomeTap extends StatefulWidget {
   final String? userName;
@@ -197,22 +195,5 @@ class _HomeTapState extends State<HomeTap> {
         builder: (_) => const FiltersBottomSheet(),
       );
     },
-  );
-
-  Widget _sectionHeader() => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      Text(
-        'Available fields',
-        style: AppStyles.bold18.copyWith(color: AppColors.textPrimary),
-      ),
-      GestureDetector(
-        onTap: () {},
-        child: Text(
-          'See all',
-          style: AppStyles.bold13.copyWith(color: AppColors.primary),
-        ),
-      ),
-    ],
   );
 }

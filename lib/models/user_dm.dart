@@ -1,3 +1,5 @@
+import 'package:yalla_nel3ab/models/field_dm.dart';
+
 enum Role { owner, player }
 
 extension RoleValue on Role {
@@ -18,16 +20,18 @@ class UserDm {
   final String email;
   final String? phone;
   final String? photoUrl;
+  final List<FieldDm> favoritesFields;
   final Role? role;
 
-  const UserDm({
+  UserDm({
     required this.id,
     required this.name,
     required this.email,
     this.phone,
     this.photoUrl,
     this.role,
-  });
+    List<FieldDm>? favoritesFields,
+  }) : favoritesFields = List<FieldDm>.from(favoritesFields ?? []);
 
   bool get needsAccountType => role == null;
 

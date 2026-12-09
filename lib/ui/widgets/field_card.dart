@@ -98,7 +98,7 @@ class FieldCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      field.price,
+                      'EGP ${field.price}/hr',
                       style: AppStyles.bold14.copyWith(
                         color: AppColors.primary,
                       ),

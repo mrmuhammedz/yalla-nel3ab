@@ -60,15 +60,17 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final field = widget.field;
-    final price = field.price.split('/').first;
+    final price = field.price;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: CustomScrollView(
         controller: _scrollController,
+        physics: const BouncingScrollPhysics(),
         slivers: [
           SliverAppBar(
             pinned: true,
+            stretch: true,
             expandedHeight: _expandedHeroHeight,
             collapsedHeight: kToolbarHeight,
             backgroundColor: AppColors.background,
@@ -89,26 +91,11 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
                 ),
               ),
             ),
-            flexibleSpace: ClipRect(
-              child: AnimatedBuilder(
-                animation: _scrollController,
-                builder: (context, _) {
-                  final collapseDistance = _expandedHeroHeight - kToolbarHeight;
-                  final collapseProgress = _scrollController.hasClients
-                      ? (_scrollController.offset / collapseDistance).clamp(
-                          0.0,
-                          1.0,
-                        )
-                      : 0.0;
-
-                  return Opacity(
-                    opacity: 1 - collapseProgress,
-                    child: Hero(
-                      tag: fieldHeroTag(field, widget.heroSourceScreen),
-                      child: FieldPitchImage(field: field),
-                    ),
-                  );
-                },
+            flexibleSpace: FlexibleSpaceBar(
+              titlePadding: const EdgeInsets.only(left: 10, right: 10),
+              background: Hero(
+                tag: fieldHeroTag(field, widget.heroSourceScreen),
+                child: FieldPitchImage(field: field),
               ),
             ),
             leading: Align(
@@ -166,7 +153,7 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              field.price,
+                              'EGP ${field.price}/hr',
                               style: AppStyles.bold16.copyWith(
                                 color: AppColors.primary,
                               ),
@@ -249,7 +236,7 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: _BookingBar(price: price),
+      bottomNavigationBar: _BookingBar(price: price.toString()),
     );
   }
 }
