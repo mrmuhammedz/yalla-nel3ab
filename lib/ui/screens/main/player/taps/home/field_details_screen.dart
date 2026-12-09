@@ -153,7 +153,7 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              'EGP ${field.price}/hr',
+                              'EGP ${field.price.toInt()}/hr',
                               style: AppStyles.bold16.copyWith(
                                 color: AppColors.primary,
                               ),
@@ -170,6 +170,13 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
+                    Text(
+                      '5-a-side pitch with artificial turf and floodlights.\nGreat for evening games. (Description)',
+                      style: AppStyles.regular13.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
                     const _SectionTitle('Location'),
                     const SizedBox(height: 8),
                     Row(
@@ -205,19 +212,10 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    Text(
-                      '5-a-side pitch with artificial turf and floodlights. '
-                      'Great for evening games. (Description)',
-                      style: AppStyles.regular13.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
                     const _SectionTitle('Facilities'),
                     const SizedBox(height: 8),
-                    const Wrap(
+                    const Row(
                       spacing: 8,
-                      runSpacing: 8,
                       children: [
                         _FacilityChip(label: 'Parking'),
                         _FacilityChip(label: 'Lights'),
@@ -236,7 +234,7 @@ class _FieldDetailsScreenState extends State<FieldDetailsScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: _BookingBar(price: price.toString()),
+      bottomNavigationBar: _BookingBar(price: price.toInt().toString()),
     );
   }
 }
@@ -282,10 +280,14 @@ class _TimeSlots extends StatelessWidget {
     ('8 PM', true),
     ('9 PM', false),
     ('10 PM', true),
+    ('11 PM', true),
+    ('12 PM', true),
+    ('1 AM', true),
   ];
 
   @override
   Widget build(BuildContext context) => GridView.builder(
+    padding: EdgeInsets.zero,
     shrinkWrap: true,
     physics: const NeverScrollableScrollPhysics(),
     itemCount: _slots.length,
@@ -366,7 +368,7 @@ class _OwnerContactState extends State<_OwnerContact> {
             ? Padding(
                 padding: const EdgeInsets.only(left: 10, top: 4),
                 child: Text(
-                  'Owner: Ahmed S.\nPhone:  +201123456789\nMail:  m@email.com',
+                  'Owner: Ahmed S.\nPhone:  +201123456789',
                   style: AppStyles.regular12.copyWith(
                     color: AppColors.textSecondary,
                     height: 2,

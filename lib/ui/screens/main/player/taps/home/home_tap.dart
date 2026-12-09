@@ -65,22 +65,29 @@ class _HomeTapState extends State<HomeTap> {
     }).toList();
 
     return Column(
-        children: [
-          const SizedBox(height: 16),
-          _header(),
-          const SizedBox(height: 16),
-          _searchBar(),
-          const SizedBox(height: 16),
-          YallaTapBar(
-            sports: _sports,
-            onTap: (index) => setState(() => _selectedSport = index),
-          ),
-          const SizedBox(height: 16),
-          _sectionHeader(),
-          const SizedBox(height: 16),
-          buildListView(filteredFields),
-        ],
-      );
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 16),
+        _header(),
+        const SizedBox(height: 16),
+        _searchBar(),
+        const SizedBox(height: 16),
+        YallaTapBar(
+          items: _sports
+              .map((sport) => YallaTapItem(label: sport.name, icon: sport.icon))
+              .toList(),
+          selectedIndexes: {_selectedSport},
+          onTap: (index) => setState(() => _selectedSport = index),
+        ),
+        const SizedBox(height: 24),
+        Text(
+          'Available fields',
+          style: AppStyles.bold18.copyWith(color: AppColors.textPrimary),
+        ),
+        const SizedBox(height: 16),
+        buildListView(filteredFields),
+      ],
+    );
   }
 
   Expanded buildListView(List<FieldDm> filteredFields) {

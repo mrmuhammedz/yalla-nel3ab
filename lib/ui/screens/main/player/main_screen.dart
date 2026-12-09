@@ -5,7 +5,7 @@ import 'package:yalla_nel3ab/models/field_dm.dart';
 import 'package:yalla_nel3ab/providers/user_provider.dart';
 import 'package:yalla_nel3ab/ui/screens/main/player/taps/favorites/favorites_tap.dart';
 import 'package:yalla_nel3ab/ui/screens/main/player/taps/home/home_tap.dart';
-import 'package:yalla_nel3ab/ui/screens/main/player/taps/profile/profile_tap.dart';
+import 'package:yalla_nel3ab/ui/screens/main/shared/profile/profile_tap.dart';
 import 'package:yalla_nel3ab/ui/utils/app_assets.dart';
 import 'package:yalla_nel3ab/ui/utils/app_colors.dart';
 import 'package:yalla_nel3ab/ui/utils/app_styles.dart';
